@@ -104,3 +104,23 @@ nav button svg{display:none}
 #deck progress{margin:3px 0 12px}
 #deck .controls button{height:46px}
 }
+nav{max-width:520px}
+#quiz{overflow-wrap:anywhere}
+#promptBox{background:linear-gradient(135deg,#0b4945,#237967);border-radius:20px;color:white;text-align:center;padding:24px 16px}
+#promptLang{font-size:14px;letter-spacing:.06em}
+#promptWord{display:block;font-size:clamp(26px,6vw,42px);margin:18px 0 10px}
+#answer{width:100%;padding:14px;background:white;color:inherit;border-radius:12px;border:1px solid #aac5bc;font:18px Arial,sans-serif;margin-top:8px}
+#answer:focus{outline:2px solid #11685b}
+#feedback:not(:empty){margin-top:14px;border-radius:12px;padding:14px;white-space:pre-line;line-height:1.65;background:#fce2da;color:#88321f}
+#feedback.correct:not(:empty){background:#d5eee3;color:#105647}
+.note{font-size:13px;line-height:1.7;color:#546a62}
+#mistakes{margin-top:18px}
+#quiz .controls{margin-top:16px}
+@media(max-width:380px){nav button{font-size:13px}#quiz .controls button{font-size:14px}}
+#pos,#listPos{width:100%;margin:8px 0 12px}
+#options select{min-width:0}
+@media(max-width:650px){
+  #options{display:grid;grid-template-columns:1fr 1fr}
+  #options #filter,#options #posFilter{width:100%;max-width:none}
+  #direction{grid-column:1/-1}
+}
