@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kata｜インドネシア語単語帳</title>
+<meta name="theme-color" content="#11685b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kata">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<h1><i></i>Kata<span>インドネシア語単語帳</span></h1>
+<button class="primary" id="add">＋ 単語を追加</button>
+</div></header>
+<main>
+<nav><button id="study" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="17" height="13" rx="2"/><path d="M2 16V6q0-2 2-2h14"/></svg>カード学習</button><button id="list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>単語一覧</button></nav>
+<p id="warning" hidden>保存できません。ブラウザのストレージ設定をご確認ください。今回の変更はページを閉じると失われます。</p>
+<section id="deck">
+<div class="line"><div id="count"></div><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>シャッフル</button></div>
+<progress id="progress" aria-label="カードの位置"></progress>
+<button id="card" aria-label="カードを裏返す">
+<svg class="scene" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<g id="palm" fill="currentColor">
+<path d="M-10 0Q26-70 0-135Q36-78 5 0"/>
+<path id="leaf" d="M0-132Q-51-170-80-110L-61-126L-62-120L-46-131L-50-124Q-28-138 0-132"/>
+<use href="#leaf" transform="rotate(-32 0 -132)"/><use href="#leaf" transform="rotate(36 0 -132)"/>
+<g transform="scale(-1 1)"><use href="#leaf"/><use href="#leaf" transform="rotate(-45 0 -132)"/><use href="#leaf" transform="rotate(45 0 -132)"/></g>
+</g>
+</defs>
+<circle cx="626" cy="108" r="51" fill="#ffc679"/>
+<path fill="#58978a" d="M0 95L104 62 260 146 408 121 494 133 568 96 620 125 742 73 800 88V200H0"/>
+<path fill="#30786e" d="M0 100Q90 85 192 139T450 160Q560 157 680 115T800 110V200H0"/>
+<path fill="#17594f" d="M0 115Q90 128 230 181Q342 209 510 174T800 122V200H0"/>
+<g color="#0b453f"><use href="#palm" transform="translate(65 179) rotate(-10)"/><use href="#palm" transform="translate(94 172) scale(.65) rotate(17)"/><use href="#palm" transform="translate(775 162) scale(.8) rotate(-12)"/></g>
+<path fill="#0b453f" d="M0 130Q116 142 218 190L310 200H0M490 200Q650 175 800 133V200"/>
+<path d="M516 60q6-1 10 5 3-7 10-8m-54 19q5-1 8 4 2-5 7-6" stroke="#94bfb0" stroke-width="2" fill="none"/>
+</svg>
+<span id="language"></span><strong id="word" aria-live="polite"></strong>
+<span class="hint"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>タップしてめくる</span>
+</button>
+<div class="controls"><button id="prev">←　前へ</button><button id="next" class="primary">次へ　→</button></div>
+</section>
+<section id="library" hidden><h2></h2>
+<div class="csv">
+<button id="importCsv">CSVを読み込む</button>
+<button id="exportCsv">CSVを書き出す</button>
+<input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+<small>UTF-8の2列（インドネシア語、日本語の意味）。両方が一致する単語はスキップします。</small>
+<div id="csvStatus" role="status"></div>
+</div>
+<div id="rows"></div></section>
+<p id="empty" hidden>「単語を追加」から最初の単語を登録しましょう。</p>
+<footer id="offline" role="status"></footer>
+</main>
+<dialog><form>
+<h2 id="title"></h2>
+<label>インドネシア語<textarea rows="1" id="ind" required maxlength="80" placeholder="例：air" lang="id" autofocus></textarea></label>
+<label>日本語の意味<textarea rows="1" id="jp" required maxlength="80" placeholder="例：水"></textarea></label>
+<div class="controls"><button type="button" id="cancel">キャンセル</button><button class="primary">保存</button></div>
+</form></dialog>
+</body></html>
+
