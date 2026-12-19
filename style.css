@@ -64,3 +64,43 @@ textarea{resize:vertical;display:block;width:100%;margin-top:8px;font:inherit;fo
 button,textarea{-webkit-appearance:none;appearance:none}
 #card{-webkit-user-select:none;user-select:none}
 @media(max-width:560px){#card{height:clamp(290px,47svh,420px)}}
+[hidden]{display:none!important}
+main{margin:22px auto}
+nav{max-width:440px;margin-bottom:20px}
+#options,#tools,#ratings,#stats{display:flex;gap:10px}
+select,#search,#direction,details,#stats div,#week{background:white;border:1px solid #d9e2d9;border-radius:12px;padding:12px;color:#173e39;font:inherit}
+#direction{flex:1;font-weight:bold;color:#11685b}
+#filter{max-width:42%}
+#tools button{min-height:44px;font-size:14px}
+#tools #star,.row .favorite{font-size:25px;width:40px;color:#a45c09}
+#message,#upcoming{font-size:14px;color:#526961;line-height:1.6}
+#message:empty{margin:6px}
+#ratings{margin-top:14px}
+#ratings button{flex:1;flex-direction:column;background:#fce2da;color:#933d26;border-radius:12px;padding:10px 0;gap:4px}
+#ratings button:nth-child(2){background:#f9edcf;color:#785512}
+#ratings button:last-child{background:#d5eee3;color:#106251}
+#ratings small{font-weight:400}
+#deck .controls{margin-top:14px}
+#search{width:100%;margin-bottom:12px}
+details{margin-bottom:16px}
+summary{cursor:pointer;font-weight:bold}
+details .csv{margin:16px 0 0}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+#stats div{text-align:center;font-size:14px;padding:16px 3px}
+#stats b{display:block;font-size:28px;margin-bottom:6px;color:#11685b}
+#review{width:100%}
+#review:disabled{opacity:.55}
+#week div{display:grid;grid-template-columns:56px auto 50px;align-items:center;text-align:right;gap:12px;font-size:14px}
+#week progress{margin:12px 0;height:10px}
+#dashboard h2{margin-top:26px}
+@media(max-width:560px){
+nav button{font-size:14px;gap:4px}
+nav button svg{display:none}
+#options{gap:6px}
+#direction{padding:13px 0;font-size:13px}
+#tools{gap:6px}
+.row{gap:9px;padding:9px}
+#card{height:clamp(245px,37svh,340px)}
+#deck progress{margin:3px 0 12px}
+#deck .controls button{height:46px}
+}

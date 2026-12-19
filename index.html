@@ -18,10 +18,22 @@
 <button class="primary" id="add">＋ 単語を追加</button>
 </div></header>
 <main>
-<nav><button id="study" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="17" height="13" rx="2"/><path d="M2 16V6q0-2 2-2h14"/></svg>カード学習</button><button id="list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>単語一覧</button></nav>
+<nav><button id="study" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="17" height="13" rx="2"/><path d="M2 16V6q0-2 2-2h14"/></svg>学習</button><button id="list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>単語一覧</button><button id="report" aria-pressed="false">学習記録</button></nav>
 <p id="warning" hidden>保存できません。ブラウザのストレージ設定をご確認ください。今回の変更はページを閉じると失われます。</p>
+<section id="dashboard" hidden>
+<h2>学習状況</h2>
+<div id="stats"></div>
+<button class="primary" id="review">復習を始める</button>
+<p id="upcoming"></p>
+<h2>直近7日間の回答数</h2><div id="week"></div>
+</section>
+<div class="line" id="options">
+<select id="filter" aria-label="出題範囲"><option value="all">すべて</option><option value="due">要復習</option><option value="star">お気に入り</option><option value="new">未学習</option></select>
+<button id="direction"></button>
+</div>
+<p id="message" role="status"></p>
 <section id="deck">
-<div class="line"><div id="count"></div><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>シャッフル</button></div>
+<div class="line"><div id="count"></div><div class="line" id="tools"><button id="speak">▶ 発音</button><button id="star"></button><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>シャッフル</button></div></div>
 <progress id="progress" aria-label="カードの位置"></progress>
 <button id="card" aria-label="カードを裏返す">
 <svg class="scene" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
@@ -44,17 +56,23 @@
 <span id="language"></span><strong id="word" aria-live="polite"></strong>
 <span class="hint"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>タップしてめくる</span>
 </button>
+<div id="ratings" hidden><button>忘れた<small>10分後</small></button><button>あいまい<small>1日後</small></button><button>覚えた<small id="interval"></small></button></div>
 <div class="controls"><button id="prev">←　前へ</button><button id="next" class="primary">次へ　→</button></div>
 </section>
 <section id="library" hidden><h2></h2>
+<input type="search" id="search" placeholder="インドネシア語・日本語で検索" aria-label="単語検索">
+<details><summary>データ管理・バックアップ</summary>
 <div class="csv">
+<button id="backup">全データを保存</button><button id="restore">復元する</button>
+<input hidden type="file" id="jsonFile" accept=".json,application/json">
+<small>JSONに単語・お気に入り・学習履歴を保存します。復元すると現在のデータが置き換わります。CSVは単語のみです。</small>
 <button id="importCsv">CSVを読み込む</button>
 <button id="exportCsv">CSVを書き出す</button>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
 <small>UTF-8の2列（インドネシア語、日本語の意味）。両方が一致する単語はスキップします。</small>
 <div id="csvStatus" role="status"></div>
 </div>
-<div id="rows"></div></section>
+</details><div id="rows"></div></section>
 <p id="empty" hidden>「単語を追加」から最初の単語を登録しましょう。</p>
 <footer id="offline" role="status"></footer>
 </main>
@@ -65,4 +83,5 @@
 <div class="controls"><button type="button" id="cancel">キャンセル</button><button class="primary">保存</button></div>
 </form></dialog>
 </body></html>
+
 

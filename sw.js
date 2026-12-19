@@ -1,6 +1,6 @@
 // 公開ファイルを更新するときはキャッシュのバージョンも上げる。
 const prefix = 'kata:' + self.registration.scope + ':';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2.0';
 const files = ['index.html','style.css','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const urls = files.map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {
@@ -27,3 +27,4 @@ self.addEventListener('fetch', event => {
     return await cache.match(target) || fetch(event.request);
   })());
 });
+
